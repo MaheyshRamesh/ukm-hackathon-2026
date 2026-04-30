@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&family=Syne:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --brand-orange: #DB6923;
+  --brand-grey: #EFEEEA;
+  --brand-black: #202020;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #202020;
+  color: #EFEEEA;
+  font-family: 'Fira Code', monospace;
+  overflow-x: hidden;
+}
+
+.circuit-pattern {
+  background-image:
+    linear-gradient(rgba(219, 105, 35, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(219, 105, 35, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.ambient-glow {
+  position: relative;
+  overflow: hidden;
+}
+
+.ambient-glow::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 15% 50%, rgba(219, 105, 35, 0.18) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 20%, rgba(255, 160, 50, 0.12) 0%, transparent 45%),
+    radial-gradient(ellipse at 60% 85%, rgba(180, 60, 20, 0.14) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.section-label {
+  font-family: 'Fira Code', monospace;
+  font-size: 0.75rem;
+  color: var(--brand-orange);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: #202020; }
+::-webkit-scrollbar-thumb { background: #DB6923; border-radius: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  html { scroll-behavior: auto; }
+}
